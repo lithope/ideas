@@ -1,0 +1,114 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #5a2a27;
+}
+
+header h1 {
+  font-size: 2.5rem;
+}
+
+header p {
+  margin: 8px 0 16px;
+  opacity: 0.8;
+}
+
+#reiniciar {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #5a2a27;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#reiniciar:hover {
+  background: #7a3b37;
+  transform: scale(1.06);
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tarjeta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  height: 280px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Texto siempre debajo de la capa raspable */
+.info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.info h3 {
+  margin-bottom: 5px;
+}
+
+/* Capa plateada que se raspa */
+.raspa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none; /* evita que la pantalla se mueva al raspar en el celular */
+  transition: opacity 0.6s ease;
+}
+
+.raspa.revelada {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pequeño salto cuando se revela */
+.tarjeta.ganada {
+  animation: salto 0.5s ease;
+}
+
+@keyframes salto {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
